@@ -35,12 +35,9 @@ class CTFdClient:
 
     async def _ensure_client(self) -> httpx.AsyncClient:
         if self._client is None:
-            # verify=False: CTFd instances often use self-signed certs or HTTP.
-            # This is a CTF tool, not production infrastructure.
             self._client = httpx.AsyncClient(
                 base_url=self.base_url.rstrip("/"),
                 follow_redirects=False,
-                verify=False,
                 timeout=30.0,
                 headers={"User-Agent": USER_AGENT},
             )
