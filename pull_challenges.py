@@ -79,7 +79,6 @@ async def verify_token(base_url: str, token: str) -> bool:
         url=f"{base_url}/api/v1/users/me",
         headers=token_headers(token),
         allow_redirects=False,
-        ssl=False,
     ) as resp:
         if resp.status != 200:
             print("ERROR: Token auth failed — invalid token?", file=sys.stderr)
@@ -322,7 +321,7 @@ async def main(url: str, output: str, username: Optional[str], password: Optiona
 
     extra_headers: Optional[dict] = None
 
-    connector = aiohttp.TCPConnector(ssl=False)
+    connector = aiohttp.TCPConnector()
     async with aiohttp.ClientSession(connector=connector) as session:
         if token:
             print(f"Verifying token against {base_url}...")
