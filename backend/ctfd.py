@@ -25,8 +25,8 @@ class SubmitResult:
 class CTFdClient:
     base_url: str = "http://localhost:8000"
     token: str = ""
-    username: str = "admin"
-    password: str = "admin"
+    username: str = ""
+    password: str = ""
 
     _client: httpx.AsyncClient | None = field(default=None, repr=False)
     _csrf_token: str = ""
