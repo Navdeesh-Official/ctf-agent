@@ -108,8 +108,7 @@ async def do_web_fetch(url: str, method: str = "GET", body: str = "") -> str:
     if _is_internal_url(url):
         return "Fetch error: access to internal/private networks is blocked."
     try:
-        # verify=False: CTF challenge services often use self-signed certs
-        async with httpx.AsyncClient(verify=False, timeout=30.0) as client:
+        async with httpx.AsyncClient(verify=True, timeout=30.0) as client:
             resp = await client.request(
                 method,
                 url,
