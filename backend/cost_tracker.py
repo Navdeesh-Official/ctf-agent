@@ -17,6 +17,7 @@ PROVIDER_MAP: dict[str, str] = {
     "claude-sdk": "anthropic",
     "azure": "openai",
     "zen": "openai",
+    "openai": "openai",
     "codex": "openai",
     "google": "google",
 }
@@ -32,6 +33,16 @@ FALLBACK_PRICING: dict[str, dict[str, float]] = {
         "input": 5.00,
         "cached_input": 0.50,
         "output": 25.00,
+    },
+    "gpt-5.5-pro": {
+        "input": 5.00,
+        "cached_input": 0.50,
+        "output": 25.00,
+    },
+    "gpt-5.5": {
+        "input": 3.50,
+        "cached_input": 0.35,
+        "output": 15.00,
     },
     "gpt-5.4-mini": {
         "input": 0.75,

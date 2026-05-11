@@ -19,17 +19,19 @@ if TYPE_CHECKING:
 
 # Default model specs — claude-sdk and codex providers use the new solver backends
 DEFAULT_MODELS: list[str] = [
-    "claude-sdk/claude-opus-4-6/medium",
-    "claude-sdk/claude-opus-4-6/max",
+    "codex/gpt-5.5-pro",
+    "codex/gpt-5.5",
     "codex/gpt-5.4",
-    "codex/gpt-5.4-mini",
     "codex/gpt-5.3-codex",
+    "codex/gpt-5.4-mini",
 ]
 
 # Context window sizes (tokens)
 CONTEXT_WINDOWS: dict[str, int] = {
     "us.anthropic.claude-opus-4-6-v1": 1_000_000,
     "claude-opus-4-6": 1_000_000,
+    "gpt-5.5-pro": 2_000_000,
+    "gpt-5.5": 2_000_000,
     "gpt-5.4": 1_000_000,
     "gpt-5.4-mini": 400_000,
     "gpt-5.3-codex": 1_000_000,
@@ -41,6 +43,8 @@ CONTEXT_WINDOWS: dict[str, int] = {
 VISION_MODELS: set[str] = {
     "us.anthropic.claude-opus-4-6-v1",
     "claude-opus-4-6",
+    "gpt-5.5-pro",
+    "gpt-5.5",
     "gpt-5.4",
     "gpt-5.4-mini",
     "gemini-3-flash-preview",
@@ -84,6 +88,11 @@ def resolve_model(spec: str, settings: Settings) -> Model:
                     api_key=settings.opencode_zen_api_key,
                 ),
             )
+        case "openai":
+            return OpenAIModel(
+                model_id,
+                provider=OpenAIProvider(api_key=settings.openai_api_key),
+            )
         case "google":
             return GoogleModel(
                 model_id,
@@ -109,8 +118,8 @@ def resolve_model_settings(spec: str) -> ModelSettings:
                 bedrock_cache_tool_definitions=True,
                 bedrock_cache_messages=True,
             )
-        case "azure" | "zen":
-            # Azure/Zen use OpenAI chat completions — server-side prompt caching
+        case "azure" | "zen" | "openai":
+            # Azure/Zen/OpenAI use OpenAI chat completions — server-side prompt caching
             # is automatic, no explicit config needed. Set max_tokens to avoid
             # reserving the full context window.
             return OpenAIModelSettings(
