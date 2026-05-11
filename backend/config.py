@@ -8,8 +8,8 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     # CTFd
     ctfd_url: str = "http://localhost:8000"
-    ctfd_user: str = "admin"
-    ctfd_pass: str = "admin"
+    ctfd_user: str = ""
+    ctfd_pass: str = ""
     ctfd_token: str = ""
 
     # API Keys
