@@ -27,7 +27,7 @@ A **coordinator** LLM manages the competition while **solver swarms** attack ind
                                  |
                         +--------v--------+
                         | Coordinator LLM |
-                        | (Claude/Codex)  |
+                        | (Codex/Claude)  |
                         +--------+--------+
                                  |
               +------------------+------------------+
@@ -36,8 +36,8 @@ A **coordinator** LLM manages the competition while **solver swarms** attack ind
      | Swarm:          | | Swarm:         | | Swarm:         |
      | challenge-1     | | challenge-2    | | challenge-N    |
      |                 | |                | |                |
-     |  Opus (med)     | |  Opus (med)    | |                |
-     |  Opus (max)     | |  Opus (max)    | |     ...        |
+     |  GPT-5.5-pro    | |  GPT-5.5-pro   | |                |
+     |  GPT-5.5        | |  GPT-5.5       | |     ...        |
      |  GPT-5.4        | |  GPT-5.4       | |                |
      |  GPT-5.4-mini   | |  GPT-5.4-mini  | |                |
      |  GPT-5.3-codex  | |  GPT-5.3-codex | |                |
@@ -79,11 +79,11 @@ uv run ctf-solve \
 ## Coordinator Backends
 
 ```bash
-# Claude SDK coordinator (default)
-uv run ctf-solve --coordinator claude ...
-
-# Codex coordinator (GPT-5.4 via JSON-RPC)
+# Codex coordinator (default, GPT-5.5-pro via JSON-RPC)
 uv run ctf-solve --coordinator codex ...
+
+# Claude SDK coordinator
+uv run ctf-solve --coordinator claude ...
 ```
 
 ## Solver Models
@@ -92,11 +92,11 @@ Default model lineup (configurable in `backend/models.py`):
 
 | Model | Provider | Notes |
 |-------|----------|-------|
-| Claude Opus 4.6 (medium) | Claude SDK | Balanced speed/quality |
-| Claude Opus 4.6 (max) | Claude SDK | Deep reasoning |
-| GPT-5.4 | Codex | Best overall solver |
+| GPT-5.5-pro | Codex | Highest reasoning, most expensive |
+| GPT-5.5 | Codex | Balanced speed/quality/reasoning |
+| GPT-5.4 | Codex | Excellent overall solver |
 | GPT-5.4-mini | Codex | Fast, good for easy challenges |
-| GPT-5.3-codex | Codex | Reasoning model (xhigh effort) |
+| GPT-5.3-codex | Codex | Older reasoning model (xhigh effort) |
 
 ## Sandbox Tooling
 
@@ -143,7 +143,7 @@ All settings can also be passed as environment variables or CLI flags.
 
 - Python 3.14+
 - Docker
-- API keys for at least one provider (Anthropic, OpenAI, Google)
+- API keys for at least one provider (OpenAI, Anthropic, Google)
 - `codex` CLI (for Codex solver/coordinator)
 - `claude` CLI (bundled with claude-agent-sdk)
 

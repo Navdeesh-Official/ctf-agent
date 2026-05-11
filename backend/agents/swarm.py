@@ -33,9 +33,12 @@ logger = logging.getLogger(__name__)
 # Quota fallback: map subscription-backed providers to API-backed equivalents
 QUOTA_FALLBACK: dict[str, str] = {
     "claude-sdk/claude-opus-4-6": "bedrock/us.anthropic.claude-opus-4-6-v1",
-    "codex/gpt-5.4": "azure/gpt-5.4",
-    "codex/gpt-5.4-mini": "azure/gpt-5.4-mini",
-    "codex/gpt-5.3-codex-spark": "zen/gpt-5.3-codex-spark",
+    "codex/gpt-5.5-pro": "openai/gpt-5.5-pro",
+    "codex/gpt-5.5": "openai/gpt-5.5",
+    "codex/gpt-5.4": "openai/gpt-5.4",
+    "codex/gpt-5.4-mini": "openai/gpt-5.4-mini",
+    "codex/gpt-5.3-codex": "openai/gpt-5.3-codex",
+    "codex/gpt-5.3-codex-spark": "openai/gpt-5.3-codex-spark",
 }
 
 
